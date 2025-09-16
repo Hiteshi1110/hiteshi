@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hiteshi Sharma — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f7f8fa;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#6366f1;
+      --accent-2:#06b6d4;
+      --radius:16px;
+      --glass: rgba(255,255,255,0.75);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      line-height:1.45;
+    }
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-bubble{
+      width:48px;height:48px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent),#8b5cf6);
+      color:#fff;font-weight:700;font-family:Poppins;font-size:16px;
+      box-shadow:0 6px 20px rgba(99,102,241,.12);
+    }
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-family:Poppins;font-size:36px;margin:0;color:#0f172a}
+    .tag{color:var(--muted);margin-top:10px}
+    .pitch{margin-top:20px;color:#374151;max-width:52ch}
+    .hero-buttons{margin-top:22px;display:flex;gap:12px;align-items:center}
+    .btn{padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600;display:inline-block}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 30px rgba(99,102,241,.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,.06);color:var(--muted)}
+
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+    .stat{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,.04);text-align:center}
+    .stat .label{font-size:12px;color:var(--muted)}
+    .stat .value{margin-top:6px;font-weight:700;font-family:Poppins}
+
+    /* Portrait card */
+    .portrait-card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+    .portrait-card img{width:100%;height:280px;object-fit:cover;border-radius:12px}
+    .portrait-info{padding:12px}
+    .portrait-info h3{margin:0;font-family:Poppins}
+    .portrait-info p{margin:8px 0;color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section{margin-top:36px}
+    .card-grid{display:grid;gap:18px}
+    .two-col{grid-template-columns:1fr 320px}
+    .three-col{grid-template-columns:repeat(3,1fr)}
+    .experience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 8px 24px rgba(2,6,23,.04)}
+    .card h4{margin:0 0 6px 0;font-family:Poppins}
+    .card .muted{color:var(--muted);font-size:13px}
+
+    /* project visuals */
+    .project-visual{height:120px;background:linear-gradient(180deg,#f3f4f6,#eef2ff);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+
+    /* Skills */
+    .skill{margin-bottom:10px}
+    .skill .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+    .bar{background:#eef2f8;height:8px;border-radius:999px;margin-top:8px;overflow:hidden}
+    .bar > i{display:block;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+
+    /* timeline-like */
+    .exp-item{padding-left:12px;border-left:3px solid rgba(99,102,241,.06);position:relative}
+    .exp-item:before{content:'';width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent);position:absolute;left:-9px;top:10px}
+
+    /* Testimonials */
+    blockquote{margin:0;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);color:#0f172a;box-shadow:0 8px 24px rgba(2,6,23,.03)}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid #e6eef8;font-size:14px}
+    .contact-row{display:flex;gap:12px}
+    .socials a{margin-right:12px;text-decoration:none;color:var(--muted);font-weight:600}
+
+    /* Footer */
+    footer{margin-top:44px;padding:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Animations & responsiveness */
+    .fade-up{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+    .in-view{opacity:1;transform:none}
+    .hover-lift{transition:transform .22s ease,box-shadow .22s ease}
+    .hover-lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,.06)}
+
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .portrait-card img{height:220px}
+      nav a{display:none}
+    }
+    @media (max-width:520px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .container{padding:18px}
+    }
+
+    /* small helpers */
+    .muted-2{color:var(--muted);font-size:13px}
+    .pill{display:inline-block;padding:6px 10px;background:#f1f5f9;border-radius:999px;font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="brand-bubble">HS</div>
+        <div>
+          <div style="font-weight:700">Hiteshi Sharma</div>
+          <div style="font-size:12px;color:var(--muted)">Aspiring Sales & Marketing Leader • Data-Driven Growth Enthusiast</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="MY_CV.pdf" download style="margin-left:14px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;text-decoration:none;font-weight:700">Download CV</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="fade-up">Hi, I’m <span style="color:var(--accent);">Hiteshi Sharma</span></h1>
+        <div class="tag fade-up" style="transition-delay:120ms">Aspiring Sales & Marketing Leader | Data-Driven Growth Enthusiast</div>
+        <p class="pitch fade-up" style="transition-delay:160ms">
+          Blending creativity, accountability, and analytical thinking to drive impact in marketing and business growth.
+          Currently pursuing an MBA at BITS School of Management, with hands-on experience in digital growth,
+          CRM automation and brand activations.
+        </p>
+
+        <div class="hero-buttons fade-up" style="transition-delay:240ms">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="#projects" class="btn btn-ghost">View projects</a>
+        </div>
+
+        <div class="stats fade-up" style="transition-delay:300ms">
+          <div class="stat"><div class="label">Leads Generated</div><div class="value">~820</div></div>
+          <div class="stat"><div class="label">Revenue Contribution</div><div class="value">₹3M+</div></div>
+          <div class="stat"><div class="label">CAT Percentile</div><div class="value">96.42%</div></div>
+          <div class="stat"><div class="label">Best Intern</div><div class="value">1/8</div></div>
+        </div>
+      </div>
+
+      <aside class="portrait-card fade-up hover-lift" style="transition-delay:360ms">
+        <!-- Replace portrait.jpg with your professional photo -->
+        <img src="hiteshi.jpg" alt="Portrait — Hiteshi Sharma">
+        <div class="portrait-info">
+          <h3>Hiteshi Sharma</h3>
+          <div class="muted">MBA Candidate • BITSoM (Class of 2026)</div>
+          <p class="muted-2" style="margin-top:10px">Aspiring Sales & Marketing Leader with expertise in growth marketing, CRM automation and experiential brand activations. I enjoy solving growth problems using a mix of analytics and creative storytelling.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card-grid two-col">
+      <div class="card fade-up">
+        <h4>About Me</h4>
+        <p class="muted-2">I hold a B.Tech in Computer & Communication Engineering with specialization in Computational Intelligence and am currently pursuing an MBA at BITS School of Management. I build growth strategies that blend data, creativity and accountability — and I enjoy leading teams to measurable outcomes.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px">
+          <div class="pill">Accountability</div>
+          <div class="pill">Continuous Learning</div>
+          <div class="pill">Analytics</div>
+          <div class="pill">Theatre & Storytelling</div>
+        </div>
+      </div>
+
+      <div class="card fade-up" style="display:flex;flex-direction:column;gap:10px;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;color:var(--muted);font-weight:700">Quick Facts</div>
+          <ul style="margin:10px 0 0 18px;color:var(--muted);font-size:14px">
+            <li>MBA — BITSoM (Class of 2026)</li>
+            <li>B.Tech — Manipal University (8.4/10)</li>
+            <li>CAT — 96.42%ile (LRDI 99.61%ile)</li>
+            <li>Languages: English, Hindi</li>
+          </ul>
+        </div>
+        <div>
+          <a href="mailto:youremail@example.com" class="btn btn-ghost" style="width:100%;text-align:center">Email: youremail@example.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h3 style="font-family:Poppins;margin:0 0 12px 0">Experience & Achievements</h3>
+      <div class="experience-grid">
+        <div class="card exp-item fade-up">
+          <h4>Digital Marketing Associate</h4>
+          <div class="muted">Kenbee Edutech — Jun 2023 to Jun 2024</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Generated ~820 leads with INR 84 CPA via Meta & Google ad campaigns.</li>
+            <li>Boosted engagement rate by 42% using competitor research and content refinements.</li>
+            <li>Contributed to ₹3M+ revenue with an ROI of 1:31 via targeted optimizations.</li>
+            <li>Transformed lead management integrating Kit19 CRM (56% efficiency boost).</li>
+          </ul>
+        </div>
+
+        <div class="card exp-item fade-up">
+          <h4>Brand & Growth Intern</h4>
+          <div class="muted">BigBasket (Tata Enterprise) — Apr 2025 to May 2025</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Drove ₹7.5L revenue via on-ground activation at TCS 10K Marathon.</li>
+            <li>Managed promoters to deliver 10K+ footfall; strengthened experiential marketing.</li>
+            <li>Audited 100+ MoEngage flows improving engagement by ~10%.</li>
+            <li>Launched 10+ dynamic messaging campaigns boosting CTR by 40%.</li>
+          </ul>
+        </div>
+
+        <div class="card exp-item fade-up">
+          <h4>Marketing Intern</h4>
+          <div class="muted">One21.ai — Jun 2022 to Aug 2022</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Increased engagement rate by 32% through FinTech trend analysis.</li>
+            <li>Onboarded 11 clients via LinkedIn outreach (Best Intern — 1/8).</li>
+            <li>Executed 40+ brand awareness campaigns & social content calendar.</li>
+          </ul>
+        </div>
+
+        <div class="card exp-item fade-up">
+          <h4>Live Projects & Research</h4>
+          <div class="muted">Grant Thornton / MICA</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Kirana retailer surveys for GT's global e-commerce report.</li>
+            <li>Achieved 57% average open rate across 3 email campaigns at MICA.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & SKILLS -->
+    <section id="projects">
+      <h3 style="font-family:Poppins;margin:0 0 12px 0">Projects & Skills</h3>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px">
+        <div class="card fade-up">
+          <h4>Omnichannel Growth — Kenbee</h4>
+          <p class="muted-2">Restructured website UX to increase viewership by 63% and improved organic traffic via on-page SEO (+22%).</p>
+          <div class="project-visual" style="margin-top:12px">Mockup / Chart</div>
+        </div>
+
+        <div class="card fade-up">
+          <h4>CRM Automation — Kenbee</h4>
+          <p class="muted-2">Integrated Kit19 and automated dynamic CRM campaigns to improve conversion rates and nurture flows.</p>
+          <div class="project-visual" style="margin-top:12px">Automation Flow</div>
+        </div>
+
+        <div class="card fade-up">
+          <h4>Brand Activation — BigBasket</h4>
+          <p class="muted-2">On-ground activations driving direct revenue and increased brand visibility at high-attendance events.</p>
+          <div class="project-visual" style="margin-top:12px">Event Visual</div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="card" style="margin-top:16px">
+        <h4 style="margin-bottom:8px">Skills</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <div class="skill">
+              <div class="row"><span>Meta & Google Ads</span><span>90%</span></div>
+              <div class="bar"><i data-width="90"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="row"><span>CRM & Automations (MoEngage, Kit19)</span><span>85%</span></div>
+              <div class="bar"><i data-width="85"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="row"><span>SEO & Analytics</span><span>80%</span></div>
+              <div class="bar"><i data-width="80"></i></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="skill">
+              <div class="row"><span>Content Strategy & Creative</span><span>82%</span></div>
+              <div class="bar"><i data-width="82"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="row"><span>WordPress & UX</span><span>78%</span></div>
+              <div class="bar"><i data-width="78"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="row"><span>SQL basics & Data</span><span>70%</span></div>
+              <div class="bar"><i data-width="70"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h3 style="font-family:Poppins;margin:0 0 12px 0">Education & Certifications</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+        <div class="card fade-up">
+          <h4>MBA — BITS School of Management (BITSoM)</h4>
+          <div class="muted">Class of 2026</div>
+        </div>
+        <div class="card fade-up">
+          <h4>B.Tech — Computer & Communication Engineering</h4>
+          <div class="muted">Manipal University — 8.4/10</div>
+        </div>
+        <div class="card fade-up">
+          <h4>Certifications</h4>
+          <div class="muted">MICA (Digital Marketing), Coursera (SQL, Data)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERSHIP & EXTRACURRICULAR -->
+    <section id="leadership">
+      <h3 style="font-family:Poppins;margin:0 0 12px 0">Leadership & Extracurriculars</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+        <div class="card fade-up">
+          <h4>General Secretary — Rangbhoomi Theatre Club</h4>
+          <div class="muted">Coordinated 11 peers & 4+ productions</div>
+        </div>
+
+        <div class="card fade-up">
+          <h4>Event Lead — BITSoM Conclave & Roar Fest</h4>
+          <div class="muted">700+ registrations; 20+ CXOs & 100+ attendees</div>
+        </div>
+
+        <div class="card fade-up">
+          <h4>Social Impact</h4>
+          <div class="muted">Coordinated 20 Yoga camps (4,000+ attendees); Vaccination drive (600+)</div>
+        </div>
+
+        <div class="card fade-up">
+          <h4>Theatre & NCC</h4>
+          <div class="muted">Performed DEI street play; led inter-house competitions & district training camps</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <h3 style="font-family:Poppins;margin:0 0 12px 0">Testimonials</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px">
+        <blockquote class="fade-up">“Hiteshi consistently demonstrated accountability and delivered measurable growth. A pleasure to work with.” — Mentor</blockquote>
+        <blockquote class="fade-up">“Her creativity and analytical approach powered several successful campaigns.” — Peer</blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-bottom:24px">
+      <h3 style="font-family:Poppins;margin:0 0 12px 0">Contact</h3>
+      <div class="card fade-up">
+        <p class="muted-2">Open to internships, projects, and collaborations. Send a message — or connect on LinkedIn.</p>
+        <form id="contactForm" action="mailto:youremail@example.com" method="get" style="margin-top:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <input name="name" type="text" placeholder="Your name" required>
+            <input name="email" type="email" placeholder="Email" required>
+          </div>
+          <input name="subject" type="text" placeholder="Subject" style="margin-top:12px">
+          <textarea name="body" placeholder="Message" rows="6" style="margin-top:12px"></textarea>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+            <div class="socials">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="#" target="_blank" rel="noopener">Twitter</a>
+              <a href="#" target="_blank" rel="noopener">Instagram</a>
+            </div>
+            <button type="submit" class="btn btn-primary" style="border-radius:10px">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Hiteshi Sharma — Designed with ♥
+    </footer>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // intersection observer for fade-up elements
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          e.target.style.transitionDelay = (e.target.dataset.delay || 0) + 'ms';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach((el, idx) => {
+      el.dataset.delay = idx * 60;
+      io.observe(el);
+    });
+
+    // animate skill bars when visible
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.querySelectorAll('i').forEach(i=>{
+            const w = i.getAttribute('data-width') || '0';
+            i.style.width = w + '%';
+          });
+          skillObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.2});
+
+    document.querySelectorAll('.card').forEach(c => skillObserver.observe(c));
+
+    // small enhancement: mailto form fallback (opens default mail client)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e){
+      // Allow browser mailto submission via action="mailto:..." - but we'll intercept to create mailto properly
+      e.preventDefault();
+      const name = encodeURIComponent(form.name.value || '');
+      const email = encodeURIComponent(form.email.value || '');
+      const subject = encodeURIComponent(form.subject.value || 'Hello');
+      const body = encodeURIComponent((form.body.value || '') + '\\n\\nFrom: ' + name + ' (' + email + ')');
+      const mailto = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+      window.location.href = mailto;
+    });
+
+    // simple parallax on hero image (subtle)
+    const portrait = document.querySelector('.portrait-card img');
+    if(portrait){
+      window.addEventListener('mousemove', (ev) => {
+        const rect = portrait.getBoundingClientRect();
+        const cx = rect.left + rect.width/2;
+        const cy = rect.top + rect.height/2;
+        const dx = (ev.clientX - cx)/60;
+        const dy = (ev.clientY - cy)/80;
+        portrait.style.transform = `translate(${dx}px, ${dy}px) scale(1.01)`;
+      });
+      window.addEventListener('mouseout', () => portrait.style.transform = 'none');
+    }
+  </script>
+</body>
+</html>
+
